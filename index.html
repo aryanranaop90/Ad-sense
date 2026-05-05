@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>StudyHub - All in One</title>
-<meta name="description" content="Study notes, articles, and tips for students.">
+<title>StudyHub - Learn Smart</title>
+<meta name="description" content="Study notes, tips and articles for students.">
 
 <script src="https://cdn.tailwindcss.com"></script>
 
-<!-- AdSense -->
-<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXX"
+<!-- ✅ AdSense HEAD (ONLY ONCE) -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2512583157301031"
 crossorigin="anonymous"></script>
 
 </head>
 
 <body class="bg-gray-900 text-white">
 
-<!-- NAV -->
+<!-- NAVBAR -->
 <nav class="p-4 flex justify-between bg-gray-800">
   <h1 class="font-bold">📚 StudyHub</h1>
   <div>
@@ -25,6 +25,17 @@ crossorigin="anonymous"></script>
     <button onclick="showPage('about')">About</button>
   </div>
 </nav>
+
+<!-- 🔝 TOP AD -->
+<div class="p-2">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-2512583157301031"
+       data-ad-slot="2343237709"
+       data-ad-format="auto"
+       data-full-width-responsive="true"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+</div>
 
 <!-- HOME -->
 <div id="home" class="page p-6">
@@ -38,7 +49,7 @@ crossorigin="anonymous"></script>
   </div>
 </div>
 
-<!-- ARTICLES -->
+<!-- ARTICLES PAGE -->
 <div id="articles" class="page hidden p-4">
 
   <input id="search" placeholder="Search articles..."
@@ -50,25 +61,49 @@ crossorigin="anonymous"></script>
 
 <!-- ARTICLE VIEW -->
 <div id="articleView" class="page hidden p-5 max-w-3xl mx-auto">
-  <button onclick="showPage('articles')" class="mb-4 bg-gray-700 px-3 py-1 rounded">⬅ Back</button>
-  <h1 id="articleTitle" class="text-3xl font-bold"></h1>
-  <div id="articleContent" class="mt-4 leading-7"></div>
 
-  <!-- Ad -->
-  <div class="mt-6">
+  <button onclick="showPage('articles')" class="mb-4 bg-gray-700 px-3 py-1 rounded">⬅ Back</button>
+
+  <h1 id="articleTitle" class="text-3xl font-bold"></h1>
+
+  <!-- 🔥 AD BEFORE CONTENT -->
+  <div class="mt-4">
     <ins class="adsbygoogle"
-      style="display:block"
-      data-ad-client="ca-pub-XXXXXXXXXXXX"
-      data-ad-slot="1234567890"
-      data-ad-format="auto"></ins>
+         style="display:block"
+         data-ad-client="ca-pub-2512583157301031"
+         data-ad-slot="2343237709"
+         data-ad-format="auto"></ins>
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
+
+  <div id="articleContent" class="mt-4 leading-7"></div>
+
+  <!-- 🔥 AD AFTER CONTENT -->
+  <div class="mt-6">
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-2512583157301031"
+         data-ad-slot="2343237709"
+         data-ad-format="auto"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+
 </div>
 
 <!-- ABOUT -->
 <div id="about" class="page hidden p-6">
   <h1 class="text-2xl font-bold">About</h1>
-  <p class="mt-2">This site provides study resources, notes and exam tips for students.</p>
+  <p class="mt-2">This website provides study resources, notes and exam tips for students.</p>
+</div>
+
+<!-- 🔻 FOOTER AD -->
+<div class="p-2">
+  <ins class="adsbygoogle"
+       style="display:block"
+       data-ad-client="ca-pub-2512583157301031"
+       data-ad-slot="2343237709"
+       data-ad-format="auto"></ins>
+  <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
 </div>
 
 <script>
@@ -78,7 +113,7 @@ function showPage(id){
   document.getElementById(id).classList.remove("hidden");
 }
 
-// ARTICLES DATA (REAL STYLE)
+// ARTICLES DATA
 const articles = [];
 
 const base = [
@@ -92,30 +127,30 @@ const base = [
     `
   },
   {
-    title: "Best Study Timetable for Students",
+    title: "Best Study Timetable",
     content: `
-      <p><b>Morning:</b> Study tough subjects.</p>
-      <p><b>Afternoon:</b> Practice questions.</p>
-      <p><b>Night:</b> Revision.</p>
+      <p>Morning: Hard subjects</p>
+      <p>Afternoon: Practice</p>
+      <p>Night: Revision</p>
     `
   },
   {
-    title: "How to Focus on Study",
+    title: "How to Focus",
     content: `
-      <p>Remove distractions like phone.</p>
-      <p>Use Pomodoro technique.</p>
-      <p>Set clear goals.</p>
+      <p>Remove distractions</p>
+      <p>Use Pomodoro</p>
+      <p>Set goals</p>
     `
   }
 ];
 
-// AUTO GENERATE 120 ARTICLES
+// GENERATE 120 ARTICLES
 for(let i=1;i<=120;i++){
   let b = base[i % base.length];
   articles.push({
     id:i,
     title: b.title + " #" + i,
-    content: b.content + `<p><b>Extra Tip:</b> Stay consistent and disciplined.</p>`
+    content: b.content + `<p><b>Extra Tip:</b> Stay consistent.</p>`
   });
 }
 
@@ -125,8 +160,7 @@ function renderArticles(){
   let container = document.getElementById("articleList");
   container.innerHTML = "";
 
-  articles
-  .filter(a=>a.title.toLowerCase().includes(q))
+  articles.filter(a=>a.title.toLowerCase().includes(q))
   .forEach(a=>{
     let div = document.createElement("div");
     div.className="bg-gray-800 p-4 rounded-xl";

@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StudyHub - All in One</title>
+<meta name="description" content="Study notes, articles, and tips for students.">
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<!-- AdSense -->
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXX"
+crossorigin="anonymous"></script>
+
+</head>
+
+<body class="bg-gray-900 text-white">
+
+<!-- NAV -->
+<nav class="p-4 flex justify-between bg-gray-800">
+  <h1 class="font-bold">📚 StudyHub</h1>
+  <div>
+    <button onclick="showPage('home')" class="mr-4">Home</button>
+    <button onclick="showPage('articles')" class="mr-4">Articles</button>
+    <button onclick="showPage('about')">About</button>
+  </div>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="page p-6">
+  <h1 class="text-3xl font-bold text-center">Boost Your Study 🚀</h1>
+  <p class="text-center mt-2">Notes, tips & strategies</p>
+
+  <div class="grid md:grid-cols-3 gap-4 mt-6">
+    <button onclick="showPage('articles')" class="bg-gray-800 p-4 rounded-xl">📖 Study Articles</button>
+    <div class="bg-gray-800 p-4 rounded-xl">🔥 Daily Tips</div>
+    <div class="bg-gray-800 p-4 rounded-xl">🎯 Exam Strategy</div>
+  </div>
+</div>
+
+<!-- ARTICLES -->
+<div id="articles" class="page hidden p-4">
+
+  <input id="search" placeholder="Search articles..."
+  class="w-full p-3 text-black rounded mb-4" onkeyup="renderArticles()">
+
+  <div id="articleList" class="grid md:grid-cols-2 gap-4"></div>
+
+</div>
+
+<!-- ARTICLE VIEW -->
+<div id="articleView" class="page hidden p-5 max-w-3xl mx-auto">
+  <button onclick="showPage('articles')" class="mb-4 bg-gray-700 px-3 py-1 rounded">⬅ Back</button>
+  <h1 id="articleTitle" class="text-3xl font-bold"></h1>
+  <div id="articleContent" class="mt-4 leading-7"></div>
+
+  <!-- Ad -->
+  <div class="mt-6">
+    <ins class="adsbygoogle"
+      style="display:block"
+      data-ad-client="ca-pub-XXXXXXXXXXXX"
+      data-ad-slot="1234567890"
+      data-ad-format="auto"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about" class="page hidden p-6">
+  <h1 class="text-2xl font-bold">About</h1>
+  <p class="mt-2">This site provides study resources, notes and exam tips for students.</p>
+</div>
+
+<script>
+// PAGE SWITCH
+function showPage(id){
+  document.querySelectorAll(".page").forEach(p=>p.classList.add("hidden"));
+  document.getElementById(id).classList.remove("hidden");
+}
+
+// ARTICLES DATA (REAL STYLE)
+const articles = [];
+
+const base = [
+  {
+    title: "How to Score 90% in Exams",
+    content: `
+      <p><b>1. Study daily:</b> Consistency is key.</p>
+      <p><b>2. Make notes:</b> Write short summaries.</p>
+      <p><b>3. Revise weekly:</b> Never skip revision.</p>
+      <p><b>4. Practice papers:</b> Solve previous questions.</p>
+    `
+  },
+  {
+    title: "Best Study Timetable for Students",
+    content: `
+      <p><b>Morning:</b> Study tough subjects.</p>
+      <p><b>Afternoon:</b> Practice questions.</p>
+      <p><b>Night:</b> Revision.</p>
+    `
+  },
+  {
+    title: "How to Focus on Study",
+    content: `
+      <p>Remove distractions like phone.</p>
+      <p>Use Pomodoro technique.</p>
+      <p>Set clear goals.</p>
+    `
+  }
+];
+
+// AUTO GENERATE 120 ARTICLES
+for(let i=1;i<=120;i++){
+  let b = base[i % base.length];
+  articles.push({
+    id:i,
+    title: b.title + " #" + i,
+    content: b.content + `<p><b>Extra Tip:</b> Stay consistent and disciplined.</p>`
+  });
+}
+
+// RENDER
+function renderArticles(){
+  let q = document.getElementById("search").value.toLowerCase();
+  let container = document.getElementById("articleList");
+  container.innerHTML = "";
+
+  articles
+  .filter(a=>a.title.toLowerCase().includes(q))
+  .forEach(a=>{
+    let div = document.createElement("div");
+    div.className="bg-gray-800 p-4 rounded-xl";
+    div.innerHTML=`
+      <h2 class="text-xl">${a.title}</h2>
+      <button onclick="openArticle(${a.id})" class="mt-2 bg-blue-500 px-3 py-1 rounded">Read</button>
+    `;
+    container.appendChild(div);
+  });
+}
+
+// OPEN ARTICLE
+function openArticle(id){
+  let a = articles.find(x=>x.id===id);
+  document.getElementById("articleTitle").innerText = a.title;
+  document.getElementById("articleContent").innerHTML = a.content;
+  showPage("articleView");
+}
+
+// INIT
+renderArticles();
+</script>
+
+</body>
+</html>

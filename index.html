@@ -8,9 +8,12 @@
 
 <script src="https://cdn.tailwindcss.com"></script>
 
-<!-- ✅ AdSense HEAD (ONLY ONCE) -->
+<!-- ✅ AdSense Script -->
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2512583157301031"
 crossorigin="anonymous"></script>
+
+<!-- ✅ AdSense Meta -->
+<meta name="google-adsense-account" content="ca-pub-2512583157301031">
 
 </head>
 
@@ -40,23 +43,13 @@ crossorigin="anonymous"></script>
 <!-- HOME -->
 <div id="home" class="page p-6">
   <h1 class="text-3xl font-bold text-center">Boost Your Study 🚀</h1>
-  <p class="text-center mt-2">Notes, tips & strategies</p>
-
-  <div class="grid md:grid-cols-3 gap-4 mt-6">
-    <button onclick="showPage('articles')" class="bg-gray-800 p-4 rounded-xl">📖 Study Articles</button>
-    <div class="bg-gray-800 p-4 rounded-xl">🔥 Daily Tips</div>
-    <div class="bg-gray-800 p-4 rounded-xl">🎯 Exam Strategy</div>
-  </div>
 </div>
 
-<!-- ARTICLES PAGE -->
+<!-- ARTICLES -->
 <div id="articles" class="page hidden p-4">
-
-  <input id="search" placeholder="Search articles..."
+  <input id="search" placeholder="Search..."
   class="w-full p-3 text-black rounded mb-4" onkeyup="renderArticles()">
-
-  <div id="articleList" class="grid md:grid-cols-2 gap-4"></div>
-
+  <div id="articleList"></div>
 </div>
 
 <!-- ARTICLE VIEW -->
@@ -64,9 +57,9 @@ crossorigin="anonymous"></script>
 
   <button onclick="showPage('articles')" class="mb-4 bg-gray-700 px-3 py-1 rounded">⬅ Back</button>
 
-  <h1 id="articleTitle" class="text-3xl font-bold"></h1>
+  <h1 id="articleTitle" class="text-2xl font-bold"></h1>
 
-  <!-- 🔥 AD BEFORE CONTENT -->
+  <!-- AD -->
   <div class="mt-4">
     <ins class="adsbygoogle"
          style="display:block"
@@ -76,24 +69,13 @@ crossorigin="anonymous"></script>
     <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
   </div>
 
-  <div id="articleContent" class="mt-4 leading-7"></div>
-
-  <!-- 🔥 AD AFTER CONTENT -->
-  <div class="mt-6">
-    <ins class="adsbygoogle"
-         style="display:block"
-         data-ad-client="ca-pub-2512583157301031"
-         data-ad-slot="2343237709"
-         data-ad-format="auto"></ins>
-    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
-  </div>
-
+  <div id="articleContent" class="mt-4"></div>
 </div>
 
 <!-- ABOUT -->
 <div id="about" class="page hidden p-6">
-  <h1 class="text-2xl font-bold">About</h1>
-  <p class="mt-2">This website provides study resources, notes and exam tips for students.</p>
+  <h1 class="text-xl font-bold">About</h1>
+  <p>This site provides study content.</p>
 </div>
 
 <!-- 🔻 FOOTER AD -->
@@ -113,74 +95,37 @@ function showPage(id){
   document.getElementById(id).classList.remove("hidden");
 }
 
-// ARTICLES DATA
+// ARTICLES
 const articles = [];
-
-const base = [
-  {
-    title: "How to Score 90% in Exams",
-    content: `
-      <p><b>1. Study daily:</b> Consistency is key.</p>
-      <p><b>2. Make notes:</b> Write short summaries.</p>
-      <p><b>3. Revise weekly:</b> Never skip revision.</p>
-      <p><b>4. Practice papers:</b> Solve previous questions.</p>
-    `
-  },
-  {
-    title: "Best Study Timetable",
-    content: `
-      <p>Morning: Hard subjects</p>
-      <p>Afternoon: Practice</p>
-      <p>Night: Revision</p>
-    `
-  },
-  {
-    title: "How to Focus",
-    content: `
-      <p>Remove distractions</p>
-      <p>Use Pomodoro</p>
-      <p>Set goals</p>
-    `
-  }
-];
-
-// GENERATE 120 ARTICLES
-for(let i=1;i<=120;i++){
-  let b = base[i % base.length];
+for(let i=1;i<=100;i++){
   articles.push({
     id:i,
-    title: b.title + " #" + i,
-    content: b.content + `<p><b>Extra Tip:</b> Stay consistent.</p>`
+    title:"Study Article "+i,
+    content:"This is a helpful study article with tips and tricks."
   });
 }
 
-// RENDER
 function renderArticles(){
-  let q = document.getElementById("search").value.toLowerCase();
-  let container = document.getElementById("articleList");
-  container.innerHTML = "";
+  let q=document.getElementById("search").value.toLowerCase();
+  let list=document.getElementById("articleList");
+  list.innerHTML="";
 
   articles.filter(a=>a.title.toLowerCase().includes(q))
   .forEach(a=>{
-    let div = document.createElement("div");
-    div.className="bg-gray-800 p-4 rounded-xl";
-    div.innerHTML=`
-      <h2 class="text-xl">${a.title}</h2>
-      <button onclick="openArticle(${a.id})" class="mt-2 bg-blue-500 px-3 py-1 rounded">Read</button>
-    `;
-    container.appendChild(div);
+    let div=document.createElement("div");
+    div.innerHTML=`<h3>${a.title}</h3>
+    <button onclick="openArticle(${a.id})">Read</button>`;
+    list.appendChild(div);
   });
 }
 
-// OPEN ARTICLE
 function openArticle(id){
-  let a = articles.find(x=>x.id===id);
-  document.getElementById("articleTitle").innerText = a.title;
-  document.getElementById("articleContent").innerHTML = a.content;
+  let a=articles.find(x=>x.id===id);
+  document.getElementById("articleTitle").innerText=a.title;
+  document.getElementById("articleContent").innerText=a.content;
   showPage("articleView");
 }
 
-// INIT
 renderArticles();
 </script>
 
